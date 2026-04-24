@@ -23,7 +23,15 @@
 html { scroll-behavior: smooth; }
 
 body {
-  background: var(--bg);
+  background-color: var(--bg);
+  background-image:
+    repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 48px,
+      rgba(255,200,80,0.018) 48px,
+      rgba(255,200,80,0.018) 49px
+    );
   color: var(--text);
   font-family: var(--font-dm), system-ui, sans-serif;
 }

@@ -8,9 +8,8 @@ export default function Logo({ size = 56 }: { size?: number }) {
       height={size}
       style={{
         objectFit: 'cover',
-        mixBlendMode: 'screen',
-        borderRadius: '1.5rem',
-        filter: 'drop-shadow(0 4px 20px rgba(232,160,32,0.25))',
+        borderRadius: '50%',
+        filter: 'drop-shadow(0 0 24px rgba(232,160,32,0.3))',
       }}
     />
   );

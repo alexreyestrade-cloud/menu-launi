@@ -70,6 +70,21 @@ export default function MenuSection({ category, products }: Props) {
           ))}
         </div>
       </div>
+
+      {/* Separador decorativo */}
+      <motion.div
+        className="flex items-center gap-3 mt-8"
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.6 }}
+      >
+        <div className="flex-1 h-px" style={{ background: `linear-gradient(to right, transparent, ${category.color}35)` }} />
+        <span style={{ color: `${category.color}60`, fontSize: 11, letterSpacing: '0.3em' }}>✦</span>
+        <span style={{ color: `${category.color}40`, fontSize: 9 }}>{category.icon}</span>
+        <span style={{ color: `${category.color}60`, fontSize: 11, letterSpacing: '0.3em' }}>✦</span>
+        <div className="flex-1 h-px" style={{ background: `linear-gradient(to left, transparent, ${category.color}35)` }} />
+      </motion.div>
     </section>
   );
 }

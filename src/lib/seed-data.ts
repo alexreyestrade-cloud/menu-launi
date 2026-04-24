@@ -1,5 +1,5 @@
 export const CATEGORIES = [
-  { id: 'botanitas', name: 'Botanitas',          icon: '🫙', color: '#84CC16', order: 1 },
+  { id: 'botanitas', name: 'Botanitas',          icon: '🥘', color: '#84CC16', order: 1 },
   { id: 'charolas',  name: 'Charolas',           icon: '🍽️', color: '#F43F5E', order: 2 },
   { id: 'res',       name: 'Res',               icon: '🥩', color: '#C45022', order: 3 },
   { id: 'puerco',    name: 'Puerco',             icon: '🐷', color: '#E8A020', order: 4 },

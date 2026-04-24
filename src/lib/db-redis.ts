@@ -78,8 +78,8 @@ export async function deleteProduct(id: string) {
 
 export async function getCategories() {
   await seedIfEmpty();
-  const cats = await getAll<Row>(KEYS.categories);
-  return [...cats].sort((a, b) => (a.order as number) - (b.order as number));
+  // Categorías vienen siempre del código — son config, no datos de usuario
+  return [...CATEGORIES].sort((a, b) => a.order - b.order);
 }
 
 export async function createCategory(data: Row) {

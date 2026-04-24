@@ -2,19 +2,19 @@
 
 import { motion } from 'framer-motion';
 import Logo from './Logo';
-import { Phone, MapPin, ChevronDown } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 
 const EMBERS = [
-  { x: '15%',  size: 3, dur: '3.8s', delay: '0s'   },
-  { x: '28%',  size: 2, dur: '4.5s', delay: '0.7s' },
-  { x: '42%',  size: 4, dur: '3.2s', delay: '1.4s' },
-  { x: '56%',  size: 2, dur: '5.0s', delay: '0.3s' },
-  { x: '68%',  size: 3, dur: '3.6s', delay: '1.8s' },
-  { x: '80%',  size: 2, dur: '4.1s', delay: '0.9s' },
-  { x: '90%',  size: 3, dur: '3.9s', delay: '2.2s' },
-  { x: '8%',   size: 2, dur: '4.7s', delay: '1.1s' },
-  { x: '35%',  size: 2, dur: '3.3s', delay: '2.5s' },
-  { x: '74%',  size: 3, dur: '4.3s', delay: '0.5s' },
+  { x: '15%',  size: 10, dur: '3.8s', delay: '0s'   },
+  { x: '28%',  size: 7,  dur: '4.5s', delay: '0.7s' },
+  { x: '42%',  size: 14, dur: '3.2s', delay: '1.4s' },
+  { x: '56%',  size: 8,  dur: '5.0s', delay: '0.3s' },
+  { x: '68%',  size: 11, dur: '3.6s', delay: '1.8s' },
+  { x: '80%',  size: 7,  dur: '4.1s', delay: '0.9s' },
+  { x: '90%',  size: 12, dur: '3.9s', delay: '2.2s' },
+  { x: '8%',   size: 8,  dur: '4.7s', delay: '1.1s' },
+  { x: '35%',  size: 9,  dur: '3.3s', delay: '2.5s' },
+  { x: '74%',  size: 11, dur: '4.3s', delay: '0.5s' },
 ];
 
 export default function Hero() {
@@ -62,70 +62,68 @@ export default function Hero() {
       />
 
       {/* Content */}
-      <div className="relative z-10 flex flex-col items-center text-center px-6 py-16 w-full max-w-lg mx-auto">
+      <div className="relative z-10 flex flex-col items-center text-center px-6 py-16 w-full max-w-xl mx-auto">
 
-        {/* Logo with glow ring */}
+        {/* Logo */}
         <motion.div
           initial={{ scale: 0.5, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           transition={{ type: 'spring', stiffness: 160, damping: 16, delay: 0.1 }}
-          className="mb-6"
+          className="mb-5"
         >
           <div className="relative inline-flex items-center justify-center">
             <div className="absolute inset-0 rounded-full blur-3xl scale-110" style={{ background: 'radial-gradient(circle, rgba(232,160,32,0.25) 0%, transparent 70%)' }} />
             <div className="absolute inset-0 rounded-full blur-xl scale-90 glow-pulse" style={{ background: 'radial-gradient(circle, rgba(232,160,32,0.15) 0%, transparent 60%)' }} />
-            <Logo size={210} />
+            <Logo size={270} />
           </div>
         </motion.div>
+
+        {/* Nombre grande con shimmer + rebote por letra */}
+        <div className="w-full mb-3 overflow-hidden">
+          <h1
+            className="font-black leading-none flex flex-wrap justify-center"
+            style={{
+              fontFamily: "'Bebas Neue', sans-serif",
+              fontSize: 'clamp(2.6rem, 10vw, 5rem)',
+              letterSpacing: '0.12em',
+            }}
+          >
+            {'LA UNI RESTOBAR'.split('').map((char, i) => (
+              <motion.span
+                key={i}
+                className="text-shimmer inline-block"
+                style={{ whiteSpace: char === ' ' ? 'pre' : 'normal' }}
+                initial={{ y: -60, opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                transition={{
+                  delay: 0.3 + i * 0.045,
+                  type: 'spring',
+                  stiffness: 300,
+                  damping: 12,
+                  mass: 0.8,
+                }}
+              >
+                {char === ' ' ? ' ' : char}
+              </motion.span>
+            ))}
+          </h1>
+        </div>
 
         {/* Ornament + tagline */}
         <motion.div
-          className="w-full mb-6"
+          className="w-full mb-8"
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.45, duration: 0.6 }}
+          transition={{ delay: 0.5, duration: 0.6 }}
         >
-          <div className="ornament-line mb-3">
-            <span className="text-amber-400/50 text-xs tracking-[0.4em] uppercase font-semibold whitespace-nowrap">
+          <div className="ornament-line mb-2">
+            <span className="text-amber-400/50 text-[10px] tracking-[0.4em] uppercase font-semibold whitespace-nowrap">
               ✦ Restaurant Familiar ✦
             </span>
           </div>
-          <p className="text-amber-400/60 text-xs tracking-[0.25em] uppercase">
+          <p className="text-amber-400/50 text-[11px] tracking-[0.22em] uppercase">
             Sabor · Tradición · Ambiente
           </p>
-        </motion.div>
-
-        {/* Pills */}
-        <motion.div
-          className="flex flex-wrap justify-center gap-3 mb-8"
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.6, duration: 0.5 }}
-        >
-          <a
-            href="tel:9616745242"
-            className="flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-medium transition-all hover:scale-105"
-            style={{
-              border: '1px solid rgba(232,160,32,0.35)',
-              background: 'rgba(232,160,32,0.08)',
-              color: '#F5B942',
-              boxShadow: '0 0 12px rgba(232,160,32,0.1)',
-            }}
-          >
-            <Phone size={13} />
-            961-674-52-42
-          </a>
-          <span
-            className="flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-medium"
-            style={{
-              border: '1px solid rgba(196,79,34,0.35)',
-              background: 'rgba(196,79,34,0.08)',
-              color: '#F07040',
-            }}
-          >
-            <MapPin size={13} />
-            Envíos a Domicilio
-          </span>
         </motion.div>
 
         {/* CTA */}
@@ -141,7 +139,7 @@ export default function Hero() {
           }}
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.8, duration: 0.5 }}
+          transition={{ delay: 0.7, duration: 0.5 }}
           whileHover={{ scale: 1.06, boxShadow: '0 0 60px rgba(232,160,32,0.65), inset 0 1px 0 rgba(255,255,255,0.2)' }}
           whileTap={{ scale: 0.97 }}
         >
@@ -157,10 +155,10 @@ export default function Hero() {
 
         {/* Scroll hint */}
         <motion.div
-          className="mt-10 flex flex-col items-center gap-1"
+          className="mt-10 flex flex-col items-center"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ delay: 1.4, duration: 0.6 }}
+          transition={{ delay: 1.2, duration: 0.6 }}
         >
           <motion.div
             animate={{ y: [0, 5, 0] }}

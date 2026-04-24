@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-bebas:   var(--font-bebas);
+  --font-playfair: var(--font-playfair);
+  --font-dm:      var(--font-dm);
+
+  --color-amber-400: #E8A020;
+  --color-uni-bg:    #0D0B08;
+  --color-uni-card:  #1A1612;
+  --color-uni-cream: #FFF8EE;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #0D0B08;
+  color: #FFF8EE;
+  font-family: var(--font-dm), system-ui, sans-serif;
+}
+
+/* Hide scrollbar for category nav */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Custom scrollbar for drawers */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: #1A1612;
+}
+::-webkit-scrollbar-thumb {
+  background: #E8A020;
+  border-radius: 2px;
+}
+
+/* Selection color */
+::selection {
+  background: rgba(232, 160, 32, 0.35);
+  color: #FFF8EE;
+}

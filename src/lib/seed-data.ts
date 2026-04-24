@@ -1,15 +1,15 @@
 export const CATEGORIES = [
-  { id: 'res',       name: 'Res',               icon: '🥩', color: '#C45022', order: 1 },
-  { id: 'puerco',    name: 'Puerco',             icon: '🐷', color: '#E8A020', order: 2 },
-  { id: 'mariscos',  name: 'Mariscos',           icon: '🦐', color: '#0EA5E9', order: 3 },
-  { id: 'botanitas', name: 'Botanitas',          icon: '🫙', color: '#84CC16', order: 4 },
-  { id: 'snacks',    name: 'Snacks',             icon: '🍟', color: '#F97316', order: 5 },
-  { id: 'postres',   name: 'Postres',            icon: '🍮', color: '#EC4899', order: 6 },
-  { id: 'refrescos', name: 'Refrescos y Bebidas',icon: '🥤', color: '#06B6D4', order: 7 },
-  { id: 'chelas',    name: 'Chelas',             icon: '🍺', color: '#F59E0B', order: 8 },
-  { id: 'botellas',  name: 'Botellas',           icon: '🥃', color: '#8B5CF6', order: 9 },
-  { id: 'extras',    name: 'Extras',             icon: '✨', color: '#10B981', order: 10 },
-  { id: 'charolas',  name: 'Charolas',           icon: '🍽️', color: '#F43F5E', order: 11 },
+  { id: 'botanitas', name: 'Botanitas',          icon: '🫙', color: '#84CC16', order: 1 },
+  { id: 'charolas',  name: 'Charolas',           icon: '🍽️', color: '#F43F5E', order: 2 },
+  { id: 'res',       name: 'Res',               icon: '🥩', color: '#C45022', order: 3 },
+  { id: 'puerco',    name: 'Puerco',             icon: '🐷', color: '#E8A020', order: 4 },
+  { id: 'mariscos',  name: 'Mariscos',           icon: '🦐', color: '#0EA5E9', order: 5 },
+  { id: 'snacks',    name: 'Snacks',             icon: '🍟', color: '#F97316', order: 6 },
+  { id: 'chelas',    name: 'Chelas',             icon: '🍺', color: '#F59E0B', order: 7 },
+  { id: 'botellas',  name: 'Botellas',           icon: '🥃', color: '#8B5CF6', order: 8 },
+  { id: 'refrescos', name: 'Refrescos y Bebidas',icon: '🥤', color: '#06B6D4', order: 9 },
+  { id: 'postres',   name: 'Postres',            icon: '🍮', color: '#EC4899', order: 10 },
+  { id: 'extras',    name: 'Extras',             icon: '✨', color: '#10B981', order: 11 },
 ];
 
 export const PRODUCTS = [

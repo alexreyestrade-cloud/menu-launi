@@ -1,13 +1,11 @@
 'use client';
 
 import { useState, useEffect, useMemo } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Toaster } from 'react-hot-toast';
+import { motion } from 'framer-motion';
 import Hero from '@/components/Hero';
 import CategoryNav from '@/components/CategoryNav';
-import SearchBar from '@/components/SearchBar';
 import MenuSection from '@/components/MenuSection';
-import CartDrawer from '@/components/CartDrawer';
+import WhatsAppButton from '@/components/WhatsAppButton';
 import Footer from '@/components/Footer';
 import Logo from '@/components/Logo';
 import { Product, Category } from '@/types';
@@ -17,7 +15,6 @@ export default function HomePage() {
   const [products, setProducts] = useState<Product[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
   const [activeCategory, setActiveCategory] = useState<string>('all');
-  const [search, setSearch] = useState('');
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -40,21 +37,18 @@ export default function HomePage() {
   }, []);
 
   const filtered = useMemo(() => {
-    return products.filter((p) => {
-      const matchCat = activeCategory === 'all' || p.category === activeCategory;
-      const matchSearch = search === '' || p.name.toLowerCase().includes(search.toLowerCase());
-      return matchCat && matchSearch;
-    });
-  }, [products, activeCategory, search]);
+    if (activeCategory === 'all') return products;
+    return products.filter((p) => p.category === activeCategory);
+  }, [products, activeCategory]);
 
   const grouped = useMemo(() => {
     const map: Record<string, Product[]> = {};
-    filtered.forEach((p) => {
+    products.forEach((p) => {
       if (!map[p.category]) map[p.category] = [];
       map[p.category].push(p);
     });
     return map;
-  }, [filtered]);
+  }, [products]);
 
   const sortedCats = useMemo(
     () => [...categories].sort((a, b) => a.order - b.order),
@@ -63,7 +57,7 @@ export default function HomePage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#0D0B08] flex flex-col items-center justify-center gap-6">
+      <div className="min-h-screen flex flex-col items-center justify-center gap-6" style={{ backgroundColor: 'var(--bg)' }}>
         <motion.div
           animate={{ rotate: 360 }}
           transition={{ repeat: Infinity, duration: 1.8, ease: 'linear' }}
@@ -81,8 +75,7 @@ export default function HomePage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#0D0B08] text-white">
-      <Toaster position="top-center" />
+    <div className="min-h-screen" style={{ backgroundColor: 'var(--bg)', color: 'var(--text)' }}>
       <Hero />
 
       <CategoryNav
@@ -90,7 +83,6 @@ export default function HomePage() {
         active={activeCategory}
         onSelect={(id) => {
           setActiveCategory(id);
-          setSearch('');
           if (id !== 'all') {
             setTimeout(() => {
               document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -99,47 +91,15 @@ export default function HomePage() {
         }}
       />
 
-      <main id="menu" className="max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-16">
-        <div className="py-2">
-          <SearchBar value={search} onChange={setSearch} />
-        </div>
-
-        <AnimatePresence>
-          {search && (
-            <motion.p
-              className="text-white/40 text-sm text-center -mt-10"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-            >
-              {filtered.length} resultado{filtered.length !== 1 ? 's' : ''} para &ldquo;{search}&rdquo;
-            </motion.p>
-          )}
-        </AnimatePresence>
-
-        {filtered.length === 0 && (
-          <motion.div
-            className="flex flex-col items-center py-24 text-center"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-          >
-            <span className="text-6xl mb-4">🔍</span>
-            <p className="text-white/40">No encontramos productos</p>
-            <button
-              onClick={() => { setSearch(''); setActiveCategory('all'); }}
-              className="mt-4 text-amber-400 text-sm hover:underline"
-            >
-              Ver todo el menú
-            </button>
-          </motion.div>
-        )}
-
-        {activeCategory !== 'all' && filtered.length > 0 && (() => {
+      <main id="menu" className="max-w-4xl mx-auto px-4 sm:px-6 py-10 space-y-10">
+        {/* Vista categoría individual */}
+        {activeCategory !== 'all' && (() => {
           const cat = sortedCats.find((c) => c.id === activeCategory);
           if (!cat) return null;
           return <MenuSection key={cat.id} category={cat} products={filtered} />;
         })()}
 
+        {/* Vista todas las categorías */}
         {activeCategory === 'all' &&
           sortedCats
             .filter((cat) => grouped[cat.id]?.length)
@@ -151,7 +111,8 @@ export default function HomePage() {
       <div className="text-center py-6">
         <a
           href="/admin"
-          className="inline-flex items-center gap-2 text-white/15 hover:text-white/40 text-xs transition-colors"
+          className="inline-flex items-center gap-2 text-xs transition-colors hover:text-amber-400"
+          style={{ color: 'var(--muted)', opacity: 0.4 }}
         >
           <ShieldCheck size={12} />
           Panel Administrativo
@@ -159,7 +120,7 @@ export default function HomePage() {
       </div>
 
       <Footer />
-      <CartDrawer />
+      <WhatsAppButton />
     </div>
   );
 }

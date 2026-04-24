@@ -35,11 +35,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang="es"
-      className={`${bebasNeue.variable} ${playfair.variable} ${dmSans.variable} h-full`}
-    >
-      <body className="min-h-full flex flex-col antialiased font-dm bg-[#0D0B08]">
+    <html lang="es" className={`${bebasNeue.variable} ${playfair.variable} ${dmSans.variable} h-full`}>
+      <body className="min-h-full flex flex-col antialiased font-dm">
         {children}
       </body>
     </html>

@@ -1,53 +1,91 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-bebas:   var(--font-bebas);
+  --font-bebas:    var(--font-bebas);
   --font-playfair: var(--font-playfair);
-  --font-dm:      var(--font-dm);
-
-  --color-amber-400: #E8A020;
-  --color-uni-bg:    #0D0B08;
-  --color-uni-card:  #1A1612;
-  --color-uni-cream: #FFF8EE;
+  --font-dm:       var(--font-dm);
 }
 
-* {
-  box-sizing: border-box;
+:root {
+  --bg:       #080604;
+  --surface:  #131009;
+  --surface2: #1C1610;
+  --text:     #FFF8EE;
+  --muted:    rgba(255,235,190,0.48);
+  --border:   rgba(232,160,32,0.12);
+  --gold:     #E8A020;
+  --amber:    #F5B942;
+  --ember:    #C44F22;
+  --nav-bg:   rgba(8,6,4,0.88);
 }
 
-html {
-  scroll-behavior: smooth;
-}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
 
 body {
-  background: #0D0B08;
-  color: #FFF8EE;
+  background: var(--bg);
+  color: var(--text);
   font-family: var(--font-dm), system-ui, sans-serif;
 }
 
-/* Hide scrollbar for category nav */
-.scrollbar-hide {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
-.scrollbar-hide::-webkit-scrollbar {
-  display: none;
+/* ── Scrollbar ──────────────────────────────────────────── */
+.scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+.scrollbar-hide::-webkit-scrollbar { display: none; }
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--surface); }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+::selection { background: rgba(232,160,32,0.35); color: var(--text); }
+
+/* ── Nav inactive ───────────────────────────────────────── */
+.nav-btn-inactive { color: var(--muted); }
+.nav-btn-inactive:hover {
+  color: var(--text);
+  background-color: rgba(232,160,32,0.08);
 }
 
-/* Custom scrollbar for drawers */
-::-webkit-scrollbar {
-  width: 4px;
+/* ── Shimmer text ───────────────────────────────────────── */
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
 }
-::-webkit-scrollbar-track {
-  background: #1A1612;
-}
-::-webkit-scrollbar-thumb {
-  background: #E8A020;
-  border-radius: 2px;
+.text-shimmer {
+  background: linear-gradient(90deg,
+    #E8A020 0%, #FFE580 35%, #FFFACC 50%, #FFE580 65%, #C44F22 100%);
+  background-size: 250% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 5s linear infinite;
 }
 
-/* Selection color */
-::selection {
-  background: rgba(232, 160, 32, 0.35);
-  color: #FFF8EE;
+/* ── Ember float ────────────────────────────────────────── */
+@keyframes floatEmber {
+  0%   { transform: translateY(0)    translateX(0)   scale(1);   opacity: 0.7; }
+  50%  { transform: translateY(-60px) translateX(8px) scale(0.7); opacity: 0.4; }
+  100% { transform: translateY(-120px) translateX(-4px) scale(0.2); opacity: 0; }
+}
+.ember {
+  animation: floatEmber var(--dur, 3.5s) ease-out var(--delay, 0s) infinite;
+}
+
+/* ── Gold glow pulse ────────────────────────────────────── */
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 0 20px rgba(232,160,32,0.2); }
+  50%       { box-shadow: 0 0 45px rgba(232,160,32,0.5); }
+}
+.glow-pulse { animation: glowPulse 3s ease-in-out infinite; }
+
+/* ── Horizontal gold line ───────────────────────────────── */
+.ornament-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+.ornament-line::before,
+.ornament-line::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(232,160,32,0.4), transparent);
 }

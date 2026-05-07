@@ -2,20 +2,19 @@ import jwt from 'jsonwebtoken';
 import { NextRequest } from 'next/server';
 
 const JWT_SECRET = process.env.JWT_SECRET || 'launi-super-secret-key-2024';
-const ADMIN_EMAIL = process.env.ADMIN_EMAIL || 'admin@launi.mx';
-const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'launi2024';
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'uni2026';
 
-export function verifyCredentials(email: string, password: string): boolean {
-  return email === ADMIN_EMAIL && password === ADMIN_PASSWORD;
+export function verifyCredentials(password: string): boolean {
+  return password === ADMIN_PASSWORD;
 }
 
-export function signToken(email: string): string {
-  return jwt.sign({ email }, JWT_SECRET, { expiresIn: '24h' });
+export function signToken(): string {
+  return jwt.sign({ role: 'admin' }, JWT_SECRET, { expiresIn: '24h' });
 }
 
-export function verifyToken(token: string): { email: string } | null {
+export function verifyToken(token: string): { role: string } | null {
   try {
-    return jwt.verify(token, JWT_SECRET) as { email: string };
+    return jwt.verify(token, JWT_SECRET) as { role: string };
   } catch {
     return null;
   }

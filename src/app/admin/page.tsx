@@ -8,7 +8,6 @@ import { Eye, EyeOff, LogIn } from 'lucide-react';
 
 export default function AdminLoginPage() {
   const router = useRouter();
-  const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPw, setShowPw] = useState(false);
   const [error, setError] = useState('');
@@ -22,7 +21,7 @@ export default function AdminLoginPage() {
       const res = await fetch('/api/auth', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, password }),
+        body: JSON.stringify({ password }),
       });
       const data = await res.json();
       if (!res.ok) { setError(data.error || 'Error al iniciar sesión'); return; }
@@ -61,21 +60,6 @@ export default function AdminLoginPage() {
           </div>
 
           <form onSubmit={handleLogin} className="space-y-4">
-            {/* Email */}
-            <div className="space-y-1.5">
-              <label className="text-white/50 text-xs font-medium tracking-wide uppercase">
-                Correo electrónico
-              </label>
-              <input
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-                placeholder="admin@launi.mx"
-                className="w-full bg-[#231E19] border border-white/10 rounded-xl px-4 py-3 text-white/90 text-sm placeholder:text-white/20 outline-none focus:border-amber-400/50 focus:ring-1 focus:ring-amber-400/20 transition-all"
-              />
-            </div>
-
             {/* Password */}
             <div className="space-y-1.5">
               <label className="text-white/50 text-xs font-medium tracking-wide uppercase">

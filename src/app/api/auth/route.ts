@@ -3,17 +3,17 @@ import { verifyCredentials, signToken } from '@/lib/auth';
 
 export async function POST(req: NextRequest) {
   try {
-    const { email, password } = await req.json();
+    const { password } = await req.json();
 
-    if (!email || !password) {
-      return NextResponse.json({ error: 'Credenciales requeridas' }, { status: 400 });
+    if (!password) {
+      return NextResponse.json({ error: 'Contraseña requerida' }, { status: 400 });
     }
 
-    if (!verifyCredentials(email, password)) {
-      return NextResponse.json({ error: 'Credenciales incorrectas' }, { status: 401 });
+    if (!verifyCredentials(password)) {
+      return NextResponse.json({ error: 'Contraseña incorrecta' }, { status: 401 });
     }
 
-    const token = signToken(email);
+    const token = signToken();
 
     const response = NextResponse.json({ success: true, token });
     response.cookies.set('admin_token', token, {

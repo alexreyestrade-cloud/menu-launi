@@ -62,14 +62,6 @@ export default function Hero({ tickerText = 'SABOR AUTÉNTICO ✦ TRADICIÓN FAM
         ))}
       </div>
 
-      {/* Top gold bar */}
-      <motion.div
-        className="absolute top-0 left-0 right-0 h-[2px]"
-        style={{ background: 'linear-gradient(90deg, transparent, #E8A020 30%, #FFE580 50%, #E8A020 70%, transparent)' }}
-        initial={{ scaleX: 0 }}
-        animate={{ scaleX: 1 }}
-        transition={{ duration: 1.4, ease: 'easeOut' }}
-      />
 
       {/* Content */}
       <div className="relative z-10 flex flex-col items-center text-center px-6 py-16 w-full max-w-xl mx-auto">

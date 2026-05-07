@@ -28,6 +28,8 @@ export default function DashboardPage() {
   const [newCatName, setNewCatName] = useState('');
   const [newCatIcon, setNewCatIcon] = useState('🍽️');
   const [showNewCat, setShowNewCat] = useState(false);
+  const [tickerText, setTickerText] = useState('');
+  const [tickerSaving, setTickerSaving] = useState(false);
 
   useEffect(() => {
     const t = localStorage.getItem('admin_token');
@@ -39,14 +41,16 @@ export default function DashboardPage() {
     if (!token) return;
     setLoading(true);
     try {
-      const [prRes, catRes] = await Promise.all([
+      const [prRes, catRes, tickerRes] = await Promise.all([
         fetch('/api/products', { headers: { Authorization: `Bearer ${token}` } }),
         fetch('/api/categories'),
+        fetch('/api/ticker'),
       ]);
       if (prRes.status === 401) { router.replace('/admin'); return; }
-      const [prData, catData] = await Promise.all([prRes.json(), catRes.json()]);
+      const [prData, catData, tickerData] = await Promise.all([prRes.json(), catRes.json(), tickerRes.json()]);
       setProducts(Array.isArray(prData) ? prData : []);
       setCategories(Array.isArray(catData) ? catData : []);
+      if (tickerData.text) setTickerText(tickerData.text);
     } finally {
       setLoading(false);
     }
@@ -99,6 +103,19 @@ export default function DashboardPage() {
       setShowNewCat(false);
       load();
     } else toast.error('Error al crear categoría');
+  }
+
+  async function saveTicker() {
+    if (!tickerText.trim()) return;
+    setTickerSaving(true);
+    const res = await fetch('/api/ticker', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+      body: JSON.stringify({ text: tickerText.trim() }),
+    });
+    if (res.ok) toast.success('Barra actualizada');
+    else toast.error('Error al guardar');
+    setTickerSaving(false);
   }
 
   function logout() {
@@ -217,6 +234,47 @@ export default function DashboardPage() {
               </p>
             </div>
           ))}
+        </div>
+
+        {/* Ticker editor */}
+        <div className="bg-[#1A1612] border border-amber-400/15 rounded-2xl p-5">
+          <div className="flex items-center gap-2 mb-3">
+            <span className="text-amber-400 text-xs font-bold tracking-widest uppercase">Barra animada</span>
+            <span className="text-white/25 text-xs">— texto que aparece en la pantalla principal</span>
+          </div>
+          <div className="flex gap-3 flex-wrap items-center">
+            <input
+              className="flex-1 min-w-64 bg-[#231E19] border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white/90 placeholder:text-white/25 outline-none focus:border-amber-400/40 transition-all"
+              placeholder="Ej: SABOR AUTÉNTICO ✦ TRADICIÓN FAMILIAR ✦ LA UNI RESTOBAR ✦"
+              value={tickerText}
+              onChange={(e) => setTickerText(e.target.value)}
+              onKeyDown={(e) => e.key === 'Enter' && saveTicker()}
+            />
+            <motion.button
+              onClick={saveTicker}
+              disabled={tickerSaving || !tickerText.trim()}
+              className="px-5 py-2.5 rounded-xl bg-amber-400 text-[#0D0B08] font-bold text-sm hover:bg-amber-300 transition-colors disabled:opacity-40"
+              whileTap={{ scale: 0.97 }}
+            >
+              {tickerSaving ? 'Guardando…' : 'Guardar'}
+            </motion.button>
+          </div>
+          {/* Preview */}
+          <div
+            className="mt-3 overflow-hidden rounded-lg py-1.5"
+            style={{ borderTop: '1px solid rgba(224,120,32,0.2)', borderBottom: '1px solid rgba(224,120,32,0.2)', background: 'rgba(224,120,32,0.04)' }}
+          >
+            <div className="ticker-track">
+              {[0, 1].map((c) => (
+                <span
+                  key={c}
+                  style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: '0.78rem', letterSpacing: '0.3em', color: '#E07820', paddingLeft: '3rem', paddingRight: '3rem', whiteSpace: 'nowrap' }}
+                >
+                  {tickerText || 'SABOR AUTÉNTICO ✦ TRADICIÓN FAMILIAR ✦ LA UNI RESTOBAR ✦'}
+                </span>
+              ))}
+            </div>
+          </div>
         </div>
 
         {/* Toolbar */}

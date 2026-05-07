@@ -10,7 +10,7 @@ interface Props {
 }
 
 export default function CategoryNav({ categories, active, onSelect }: Props) {
-  const all: Category = { id: 'all', name: 'Todo', icon: '🍽️', color: '#E8A020', order: 0 };
+  const all: Category = { id: 'all', name: 'Todo', icon: '🍽️', color: '#E07820', order: 0 };
   const cats = [all, ...categories];
 
   return (
@@ -18,14 +18,14 @@ export default function CategoryNav({ categories, active, onSelect }: Props) {
       className="sticky top-0 z-30 backdrop-blur-xl border-b py-3"
       style={{
         backgroundColor: 'var(--nav-bg)',
-        borderColor: 'rgba(232,160,32,0.15)',
-        boxShadow: '0 1px 24px rgba(0,0,0,0.6), 0 0 0 1px rgba(232,160,32,0.05)',
+        borderColor: 'rgba(224,120,32,0.15)',
+        boxShadow: '0 1px 24px rgba(0,0,0,0.6), 0 0 0 1px rgba(224,120,32,0.05)',
       }}
     >
-      {/* Gold top glow line */}
+      {/* Orange top line */}
       <div
         className="absolute top-0 left-0 right-0 h-[1px]"
-        style={{ background: 'linear-gradient(90deg, transparent, rgba(232,160,32,0.5) 30%, rgba(255,229,128,0.7) 50%, rgba(232,160,32,0.5) 70%, transparent)' }}
+        style={{ background: 'linear-gradient(90deg, transparent, rgba(224,120,32,0.5) 30%, rgba(240,128,48,0.7) 50%, rgba(224,120,32,0.5) 70%, transparent)' }}
       />
 
       <div className="max-w-4xl mx-auto px-4">
@@ -37,8 +37,9 @@ export default function CategoryNav({ categories, active, onSelect }: Props) {
                 key={cat.id}
                 onClick={() => onSelect(cat.id)}
                 className={`relative flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold whitespace-nowrap transition-colors flex-shrink-0 ${
-                  isActive ? 'text-[#080604]' : 'nav-btn-inactive'
+                  isActive ? 'text-[#080604]' : ''
                 }`}
+                style={isActive ? {} : { color: 'rgba(224,120,32,0.65)' }}
                 initial={{ opacity: 0, x: -10 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: i * 0.04 }}
@@ -49,10 +50,7 @@ export default function CategoryNav({ categories, active, onSelect }: Props) {
                   <motion.span
                     layoutId="cat-pill"
                     className="absolute inset-0 rounded-full"
-                    style={{
-                      backgroundColor: cat.color,
-                      boxShadow: `0 0 16px ${cat.color}70`,
-                    }}
+                    style={{ backgroundColor: '#E07820' }}
                     transition={{ type: 'spring', stiffness: 400, damping: 34 }}
                   />
                 )}

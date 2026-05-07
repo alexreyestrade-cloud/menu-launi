@@ -4,20 +4,29 @@ import { motion } from 'framer-motion';
 import Logo from './Logo';
 import { ChevronDown } from 'lucide-react';
 
-const EMBERS = [
-  { x: '15%',  size: 10, dur: '3.8s', delay: '0s'   },
-  { x: '28%',  size: 7,  dur: '4.5s', delay: '0.7s' },
-  { x: '42%',  size: 14, dur: '3.2s', delay: '1.4s' },
-  { x: '56%',  size: 8,  dur: '5.0s', delay: '0.3s' },
-  { x: '68%',  size: 11, dur: '3.6s', delay: '1.8s' },
-  { x: '80%',  size: 7,  dur: '4.1s', delay: '0.9s' },
-  { x: '90%',  size: 12, dur: '3.9s', delay: '2.2s' },
-  { x: '8%',   size: 8,  dur: '4.7s', delay: '1.1s' },
-  { x: '35%',  size: 9,  dur: '3.3s', delay: '2.5s' },
-  { x: '74%',  size: 11, dur: '4.3s', delay: '0.5s' },
+const BUBBLES = [
+  { x: '8%',   size: 18, dur: '4.2s', delay: '0s'   },
+  { x: '16%',  size: 10, dur: '5.1s', delay: '0.8s' },
+  { x: '24%',  size: 28, dur: '3.8s', delay: '1.5s' },
+  { x: '33%',  size: 14, dur: '4.8s', delay: '0.3s' },
+  { x: '41%',  size: 22, dur: '3.5s', delay: '2.0s' },
+  { x: '50%',  size: 12, dur: '5.3s', delay: '0.6s' },
+  { x: '58%',  size: 30, dur: '4.0s', delay: '1.2s' },
+  { x: '66%',  size: 16, dur: '4.6s', delay: '2.4s' },
+  { x: '75%',  size: 24, dur: '3.9s', delay: '0.4s' },
+  { x: '83%',  size: 11, dur: '5.0s', delay: '1.7s' },
+  { x: '90%',  size: 20, dur: '4.3s', delay: '0.9s' },
+  { x: '96%',  size: 14, dur: '3.6s', delay: '2.8s' },
+  { x: '4%',   size: 26, dur: '4.7s', delay: '1.0s' },
+  { x: '46%',  size: 8,  dur: '5.5s', delay: '3.1s' },
+  { x: '72%',  size: 18, dur: '4.1s', delay: '1.9s' },
 ];
 
-export default function Hero() {
+interface Props {
+  tickerText?: string;
+}
+
+export default function Hero({ tickerText = 'SABOR AUTÉNTICO ✦ TRADICIÓN FAMILIAR ✦ LA UNI RESTOBAR ✦' }: Props) {
   return (
     <section className="relative min-h-[92vh] flex flex-col items-center justify-center overflow-hidden">
 
@@ -33,20 +42,21 @@ export default function Hero() {
         style={{ backgroundImage: "url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIj48ZmlsdGVyIGlkPSJub2lzZSI+PGZlVHVyYnVsZW5jZSB0eXBlPSJmcmFjdGFsTm9pc2UiIGJhc2VGcmVxdWVuY3k9IjAuNjUiIG51bU9jdGF2ZXM9IjMiIHN0aXRjaFRpbGVzPSJzdGl0Y2giLz48L2ZpbHRlcj48cmVjdCB3aWR0aD0iMzAwIiBoZWlnaHQ9IjMwMCIgZmlsdGVyPSJ1cmwoI25vaXNlKSIgb3BhY2l0eT0iMSIvPjwvc3ZnPg==')" }}
       />
 
-      {/* Floating embers */}
+      {/* Beer bubbles */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        {EMBERS.map((e, i) => (
+        {BUBBLES.map((b, i) => (
           <span
             key={i}
-            className="ember absolute bottom-[10%] rounded-full"
+            className="ember absolute bottom-[5%] rounded-full"
             style={{
-              left: e.x,
-              width: e.size,
-              height: e.size,
-              '--dur': e.dur,
-              '--delay': e.delay,
-              background: `radial-gradient(circle, #FFD060, #E8A020)`,
-              boxShadow: `0 0 ${e.size * 3}px rgba(232,160,32,0.8)`,
+              left: b.x,
+              width: b.size,
+              height: b.size,
+              '--dur': b.dur,
+              '--delay': b.delay,
+              background: `radial-gradient(circle at 35% 35%, rgba(255,230,120,0.55), rgba(232,160,32,0.12) 60%, transparent)`,
+              border: `1px solid rgba(255,200,60,0.35)`,
+              boxShadow: `inset 0 0 ${b.size * 0.4}px rgba(255,220,80,0.2), 0 0 ${b.size * 0.6}px rgba(232,160,32,0.15)`,
             } as React.CSSProperties}
           />
         ))}
@@ -71,11 +81,26 @@ export default function Hero() {
           transition={{ type: 'spring', stiffness: 160, damping: 16, delay: 0.1 }}
           className="mb-5"
         >
-          <div className="relative inline-flex items-center justify-center">
-            <div className="absolute inset-0 rounded-full blur-3xl scale-110" style={{ background: 'radial-gradient(circle, rgba(232,160,32,0.25) 0%, transparent 70%)' }} />
-            <div className="absolute inset-0 rounded-full blur-xl scale-90 glow-pulse" style={{ background: 'radial-gradient(circle, rgba(232,160,32,0.15) 0%, transparent 60%)' }} />
-            <Logo size={270} />
-          </div>
+          {/* float continuo */}
+          <motion.div
+            animate={{ y: [0, -12, 0] }}
+            transition={{ repeat: Infinity, duration: 3.5, ease: 'easeInOut', delay: 0.8 }}
+          >
+            <div className="relative inline-flex items-center justify-center">
+              {/* glow pulsante */}
+              <motion.div
+                className="absolute rounded-full"
+                style={{
+                  inset: '-18px',
+                  background: 'radial-gradient(circle, rgba(224,120,32,0.25) 0%, transparent 70%)',
+                  filter: 'blur(20px)',
+                }}
+                animate={{ opacity: [0.5, 1, 0.5], scale: [0.95, 1.1, 0.95] }}
+                transition={{ repeat: Infinity, duration: 3, ease: 'easeInOut' }}
+              />
+<Logo size={270} />
+            </div>
+          </motion.div>
         </motion.div>
 
         {/* Nombre grande con shimmer + rebote por letra */}
@@ -103,7 +128,7 @@ export default function Hero() {
                   mass: 0.8,
                 }}
               >
-                {char === ' ' ? ' ' : char}
+                {char === ' ' ? ' ' : char}
               </motion.span>
             ))}
           </h1>
@@ -167,6 +192,38 @@ export default function Hero() {
             <ChevronDown size={18} style={{ color: 'rgba(232,160,32,0.4)' }} />
           </motion.div>
         </motion.div>
+      </div>
+
+      {/* News ticker */}
+      <div className="absolute bottom-10 left-0 right-0 z-10 overflow-hidden pointer-events-none">
+        <div
+          className="py-2"
+          style={{
+            borderTop: '1px solid rgba(224,120,32,0.35)',
+            borderBottom: '1px solid rgba(224,120,32,0.35)',
+            background: 'linear-gradient(90deg, transparent 0%, rgba(224,120,32,0.08) 20%, rgba(224,120,32,0.08) 80%, transparent 100%)',
+          }}
+        >
+          <div className="ticker-track">
+            {/* duplicated for seamless loop */}
+            {[0, 1].map((copy) => (
+              <span
+                key={copy}
+                style={{
+                  fontFamily: "'Bebas Neue', sans-serif",
+                  fontSize: '0.85rem',
+                  letterSpacing: '0.35em',
+                  color: '#E07820',
+                  paddingLeft: '4rem',
+                  paddingRight: '4rem',
+                  whiteSpace: 'nowrap',
+                }}
+              >
+                {tickerText}
+              </span>
+            ))}
+          </div>
+        </div>
       </div>
 
       {/* Bottom fade */}

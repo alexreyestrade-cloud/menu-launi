@@ -93,3 +93,17 @@ export async function deleteCategoryById(id: string) {
   const cats = await getAll<Row>(KEYS.categories);
   await setAll(KEYS.categories, cats.filter((c) => c.id !== id));
 }
+
+// ── Ticker ───────────────────────────────────────────────────────
+
+const TICKER_KEY = 'uni:ticker';
+const DEFAULT_TICKER = 'SABOR AUTÉNTICO ✦ TRADICIÓN FAMILIAR ✦ LA UNI RESTOBAR ✦';
+
+export async function getTicker(): Promise<string> {
+  const text = await redis.get<string>(TICKER_KEY);
+  return text ?? DEFAULT_TICKER;
+}
+
+export async function setTicker(text: string): Promise<void> {
+  await redis.set(TICKER_KEY, text);
+}

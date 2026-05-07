@@ -9,6 +9,9 @@ interface Props {
   products: Product[];
 }
 
+const ORANGE = '#E07820';
+const ORANGE_DIM = 'rgba(224,120,32,0.55)';
+
 export default function MenuSection({ category, products }: Props) {
   if (products.length === 0) return null;
 
@@ -26,9 +29,8 @@ export default function MenuSection({ category, products }: Props) {
         <div
           className="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 text-lg"
           style={{
-            background: `${category.color}18`,
-            border: `1px solid ${category.color}35`,
-            boxShadow: `0 0 12px ${category.color}20`,
+            background: 'rgba(224,120,32,0.12)',
+            border: '1px solid rgba(224,120,32,0.3)',
           }}
         >
           {category.icon}
@@ -38,8 +40,7 @@ export default function MenuSection({ category, products }: Props) {
           className="text-2xl font-black tracking-wide leading-none"
           style={{
             fontFamily: "'Bebas Neue', sans-serif",
-            color: category.color,
-            textShadow: `0 0 20px ${category.color}40`,
+            color: ORANGE,
           }}
         >
           {category.name}
@@ -47,7 +48,7 @@ export default function MenuSection({ category, products }: Props) {
 
         <div
           className="flex-1 h-px"
-          style={{ background: `linear-gradient(to right, ${category.color}50, transparent)` }}
+          style={{ background: `linear-gradient(to right, ${ORANGE_DIM}, transparent)` }}
         />
       </motion.div>
 
@@ -56,7 +57,7 @@ export default function MenuSection({ category, products }: Props) {
         className="rounded-2xl p-4"
         style={{
           background: 'linear-gradient(135deg, rgba(255,255,255,0.025) 0%, rgba(255,255,255,0.01) 100%)',
-          border: '1px solid rgba(232,160,32,0.07)',
+          border: '1px solid rgba(224,120,32,0.08)',
         }}
       >
         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10">
@@ -79,11 +80,11 @@ export default function MenuSection({ category, products }: Props) {
         viewport={{ once: true }}
         transition={{ duration: 0.6 }}
       >
-        <div className="flex-1 h-px" style={{ background: `linear-gradient(to right, transparent, ${category.color}35)` }} />
-        <span style={{ color: `${category.color}60`, fontSize: 11, letterSpacing: '0.3em' }}>✦</span>
-        <span style={{ color: `${category.color}40`, fontSize: 9 }}>{category.icon}</span>
-        <span style={{ color: `${category.color}60`, fontSize: 11, letterSpacing: '0.3em' }}>✦</span>
-        <div className="flex-1 h-px" style={{ background: `linear-gradient(to left, transparent, ${category.color}35)` }} />
+        <div className="flex-1 h-px" style={{ background: `linear-gradient(to right, transparent, ${ORANGE_DIM})` }} />
+        <span style={{ color: ORANGE_DIM, fontSize: 11, letterSpacing: '0.3em' }}>✦</span>
+        <span style={{ color: 'rgba(224,120,32,0.35)', fontSize: 9 }}>{category.icon}</span>
+        <span style={{ color: ORANGE_DIM, fontSize: 11, letterSpacing: '0.3em' }}>✦</span>
+        <div className="flex-1 h-px" style={{ background: `linear-gradient(to left, transparent, ${ORANGE_DIM})` }} />
       </motion.div>
     </section>
   );

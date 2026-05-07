@@ -16,17 +16,20 @@ export default function HomePage() {
   const [categories, setCategories] = useState<Category[]>([]);
   const [activeCategory, setActiveCategory] = useState<string>('all');
   const [loading, setLoading] = useState(true);
+  const [tickerText, setTickerText] = useState('SABOR AUTÉNTICO ✦ TRADICIÓN FAMILIAR ✦ LA UNI RESTOBAR ✦');
 
   useEffect(() => {
     async function load() {
       try {
-        const [prRes, catRes] = await Promise.all([
+        const [prRes, catRes, tickerRes] = await Promise.all([
           fetch('/api/products?available=true'),
           fetch('/api/categories'),
+          fetch('/api/ticker'),
         ]);
-        const [prData, catData] = await Promise.all([prRes.json(), catRes.json()]);
+        const [prData, catData, tickerData] = await Promise.all([prRes.json(), catRes.json(), tickerRes.json()]);
         setProducts(Array.isArray(prData) ? prData : []);
         setCategories(Array.isArray(catData) ? catData : []);
+        if (tickerData.text) setTickerText(tickerData.text);
       } catch (e) {
         console.error(e);
       } finally {
@@ -76,7 +79,7 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen" style={{ backgroundColor: 'var(--bg)', color: 'var(--text)' }}>
-      <Hero />
+      <Hero tickerText={tickerText} />
 
       <CategoryNav
         categories={sortedCats}

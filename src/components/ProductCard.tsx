@@ -1,6 +1,5 @@
 'use client';
 
-import { motion } from 'framer-motion';
 import { Product, Category } from '@/types';
 
 interface Props {
@@ -9,35 +8,27 @@ interface Props {
   index: number;
 }
 
-export default function ProductCard({ product, category, index }: Props) {
-  const catColor = category?.color ?? '#E8A020';
-  const hasHalf = product.halfPrice != null;
+const LOGO_ORANGE = '#E07820';
+
+export default function ProductCard({ product, index: _index }: Props) {
   const unavailable = !product.available;
 
   return (
-    <motion.div
+    <div
       className={`relative flex items-center justify-between gap-4 py-3.5 border-b last:border-0 group cursor-default ${unavailable ? 'opacity-40' : ''}`}
-      style={{ borderColor: 'rgba(232,160,32,0.08)' }}
-      initial={{ opacity: 0, x: -12 }}
-      whileInView={{ opacity: unavailable ? 0.4 : 1, x: 0 }}
-      viewport={{ once: true, margin: '-20px' }}
-      transition={{ delay: index * 0.03, duration: 0.35, ease: 'easeOut' }}
-      whileHover={unavailable ? {} : { x: 3 }}
+      style={{ borderColor: 'rgba(224,120,32,0.1)' }}
     >
-      {/* Hover left accent */}
-      <motion.div
-        className="absolute left-0 top-1/2 -translate-y-1/2 w-[3px] rounded-full"
-        style={{ backgroundColor: catColor, height: '60%' }}
-        initial={{ scaleY: 0, opacity: 0 }}
-        whileHover={{ scaleY: 1, opacity: 1 }}
-        transition={{ duration: 0.18 }}
+      {/* Left accent on hover */}
+      <div
+        className="absolute left-0 top-1/2 -translate-y-1/2 w-[3px] rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-200"
+        style={{ backgroundColor: LOGO_ORANGE, height: '60%' }}
       />
 
       {/* Left: dot + name + description */}
       <div className="flex items-start gap-3 min-w-0 pl-2">
         <span
           className="mt-[5px] w-[6px] h-[6px] rounded-full flex-shrink-0 group-hover:scale-125 transition-transform"
-          style={{ backgroundColor: catColor, boxShadow: `0 0 6px ${catColor}80` }}
+          style={{ backgroundColor: LOGO_ORANGE }}
         />
         <div className="min-w-0">
           <span className="font-medium text-sm leading-snug block" style={{ color: 'var(--text)' }}>
@@ -45,7 +36,7 @@ export default function ProductCard({ product, category, index }: Props) {
             {product.featured && (
               <span
                 className="ml-2 text-[9px] font-bold tracking-widest align-middle uppercase"
-                style={{ color: '#F5B942', textShadow: '0 0 8px rgba(245,185,66,0.6)' }}
+                style={{ color: LOGO_ORANGE }}
               >
                 ★ Popular
               </span>
@@ -64,16 +55,15 @@ export default function ProductCard({ product, category, index }: Props) {
         {product.price !== null ? (
           <>
             <span
-              className="font-black text-xl leading-none block transition-all group-hover:scale-105"
+              className="font-black text-xl leading-none block"
               style={{
-                color: catColor,
+                color: LOGO_ORANGE,
                 fontFamily: "'Bebas Neue', sans-serif",
-                textShadow: `0 0 12px ${catColor}50`,
               }}
             >
               ${product.price}
             </span>
-            {hasHalf && (
+            {product.halfPrice != null && (
               <span className="text-[11px] block mt-0.5" style={{ color: 'var(--muted)' }}>
                 ½ ${product.halfPrice}
               </span>
@@ -85,6 +75,6 @@ export default function ProductCard({ product, category, index }: Props) {
           </span>
         )}
       </div>
-    </motion.div>
+    </div>
   );
 }
